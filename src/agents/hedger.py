@@ -1,6 +1,7 @@
 """Delta and delta-gamma hedgers. Prepared with OpenAI Codex (B03)."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 from math import isfinite
 from typing import Optional
 
@@ -14,6 +15,7 @@ class CallContract:
     strike: float
     expiry_day: int
 
+    @lru_cache(maxsize=128)
     def quote(self, state: MarketState, rate: float) -> CallQuote:
         years = (self.expiry_day - state.day) / 252
         return price_call(state.spot, self.strike, years, rate, state.annual_volatility)
@@ -27,6 +29,8 @@ class OptionHedger(StockTrader):
         client_size: float,
         rate: float,
         cash: float = 0.0,
+        *,
+        hedge_cap_multiple: Optional[float] = None,
     ):
         super().__init__(agent_id=agent_id, cash=cash)
 
@@ -35,7 +39,15 @@ class OptionHedger(StockTrader):
         if not isfinite(client_size) or client_size <= 0:
             raise ValueError("Client position size must be finite and positive")
 
+        if hedge_cap_multiple is not None and (
+            not isfinite(hedge_cap_multiple) or hedge_cap_multiple <= 0
+        ):
+            raise ValueError("Hedge cap multiple must be finite and positive")
+
         self.strategy = strategy
+        self.hedge_cap = None if hedge_cap_multiple is None else client_size * hedge_cap_multiple
+        if self.hedge_cap is not None and not isfinite(self.hedge_cap):
+            raise ValueError("Hedge cap must be finite")
         self.client_size = client_size  # Number of calls sold to the client.
         self.rate = rate
         self.client_call = None
@@ -73,9 +85,14 @@ class OptionHedger(StockTrader):
 
             # Offset the short client gamma with the second call.
             if client_quote.gamma > 0:
-                if hedge_quote.gamma == 0:
+                if hedge_quote.gamma > 0:
+                    gamma_needed = self.client_size * client_quote.gamma
+                    if self.hedge_cap is not None and gamma_needed >= self.hedge_cap * hedge_quote.gamma:
+                        target_units = self.hedge_cap
+                    else:
+                        target_units = gamma_needed / hedge_quote.gamma
+                elif self.hedge_cap is None:
                     raise ValueError("Hedging call has zero gamma")
-                target_units = self.client_size * client_quote.gamma / hedge_quote.gamma
 
             # The second call already supplies part of the required delta.
             target_shares -= target_units * hedge_quote.delta

@@ -101,7 +101,8 @@ class RunResult:
 
 
 def run_simulation(strategy: Strategy, scenario: Scenario, params: RunParameters, seed: int,
-                   initial_state: MarketState, *, record_positions: bool = True) -> RunResult:
+                   initial_state: MarketState, *, record_positions: bool = True,
+                   hedge_cap_multiple: float | None = None) -> RunResult:
     """Run 100 agents. Use the same seed to compare paths with the same shocks."""
     if strategy not in ('D', 'DG') or scenario not in ('control', 'sale', 'news'):
         raise ValueError('Expected D or DG and control, sale or news')
@@ -115,8 +116,11 @@ def run_simulation(strategy: Strategy, scenario: Scenario, params: RunParameters
         for i in range(FUNDAMENTALISTS)
     ]
     noise_traders = [NoiseTrader(f'noise-{i:02}') for i in range(NOISE_TRADERS)]
-    hedgers = [OptionHedger(f'hedger-{i:02}', strategy, params.client_size, params.rate)
-               for i in range(HEDGERS)]
+    hedgers = [
+        OptionHedger(f'hedger-{i:02}', strategy, params.client_size, params.rate,
+                     hedge_cap_multiple=hedge_cap_multiple)
+        for i in range(HEDGERS)
+    ]
     agents = {agent.agent_id: agent for agent in [*fundamentalists, *noise_traders, *hedgers]}
     hedgers_by_id = {agent.agent_id: agent for agent in hedgers}
     rng = Random(seed)

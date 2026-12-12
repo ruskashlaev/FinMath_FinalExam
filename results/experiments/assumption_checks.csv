@@ -1,0 +1,4 @@
+hypothesis,n_pairs,finite_outcomes,unique_seeds,difference_sd,max_abs_standardized_difference,shapiro_w,shapiro_p,bootstrap_mean_ci_low,bootstrap_mean_ci_high,note
+H1,30,True,True,0.00220410616514989,2.2322701214885905,0.9356404657423599,0.06944929541355324,-0.0003097678012566502,0.0012395515409279064,Shapiro-Wilk finds no clear departure from normality.
+H2,30,True,True,0.05994589723390372,,,,,,The sign test uses nonzero pairs and has no normality assumption.
+H3,30,True,True,0.0009388337471019812,2.4797519811071607,0.9616143232628932,0.3404229678731761,0.000322034650776478,0.0009826370215713605,Shapiro-Wilk finds no clear departure from normality.

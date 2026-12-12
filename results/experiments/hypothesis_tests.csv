@@ -1,0 +1,4 @@
+hypothesis,test,alternative,n_pairs,n_used,n_zero,statistic_name,statistic,p_value,effect,ci_low,ci_high,units,median_difference_dg_minus_d,p_holm,decision
+H1,paired t,mean DG minus D < 0,30,30,0,t,1.1966844109160246,0.8794392825962697,0.00048156123053483984,-0.00034146553759849133,0.001304587998668171,fraction of pre-sale price,2.0655673887259862e-05,1.0,insufficient evidence
+H2,exact sign,negative fraction > 0.5,30,30,0,negative pair count,15.0,0.572232224047184,0.5,0.3129702858680275,0.6870297141319724,fraction of nonzero pairs with DG below D,-4.646051064449708e-05,1.0,insufficient evidence
+H3,paired t,mean DG minus D > 0,30,30,0,t,3.7706303335503613,0.0003714895723293439,0.0006463117058950215,0.0002957454233315395,0.0009968779884585034,fraction of fundamental value,0.0005058699124318487,0.0011144687169880316,supports predicted direction
