@@ -1,0 +1,2 @@
+first_return_date,last_return_date,returns_per_series,replications,spy_acf,mean_simulated_acf,simulated_p05,simulated_p95,both_positive
+2026-01-02,2026-11-30,229,30,0.12020270173494164,0.031089896959230052,-0.059746853639192084,0.13743505588401034,True

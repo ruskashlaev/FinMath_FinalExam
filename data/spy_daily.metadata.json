@@ -1,0 +1,11 @@
+{
+  "source": "Yahoo Finance",
+  "ticker": "SPY",
+  "downloaded_at_utc": "2026-12-06T14:24:50.833504+00:00",
+  "requested_start": "2015-01-01",
+  "requested_end_inclusive": "2026-11-30",
+  "first_date": "2015-01-02",
+  "last_date": "2026-11-30",
+  "row_count": 2995,
+  "yfinance_version": "1.8.0"
+}

@@ -1,0 +1,14 @@
+{
+  "steps": 1500,
+  "depth": 100000,
+  "fundamental_sensitivity": 1000.0,
+  "fundamental_sd": 0.0112,
+  "noise_order_sd": 125.0,
+  "event_step": 750,
+  "sale_shares": 2000.0,
+  "news_relative_change": 0.01,
+  "client_size": 100.0,
+  "roll_days": 21,
+  "hedge_moneyness": 1.02,
+  "rate": 0.0
+}
