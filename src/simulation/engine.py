@@ -1,7 +1,4 @@
-"""Simulate one path in the team's market.
-
-Prepared with assistance from OpenAI Codex (C01, 2026-12-08).
-"""
+"""Simulate one path in the team's market (Codex-assisted)."""
 
 from dataclasses import dataclass
 from math import fsum, isfinite

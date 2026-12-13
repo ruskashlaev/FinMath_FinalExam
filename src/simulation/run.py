@@ -1,7 +1,4 @@
-"""Run C01 and save the daily results and agent positions.
-
-Prepared with assistance from OpenAI Codex (C01, 2026-12-08).
-"""
+"""Run C01 and save results and positions (Codex-assisted)."""
 
 import argparse
 import csv

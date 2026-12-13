@@ -1,7 +1,4 @@
-"""Test paired outcomes and plot the sensitivity to sale size.
-
-Prepared with assistance from OpenAI Codex (C03).
-"""
+"""Run paired C03 tests and plot sensitivity (Codex-assisted)."""
 
 import argparse
 from pathlib import Path

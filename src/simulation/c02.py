@@ -1,4 +1,4 @@
-"""Run the paired market experiments for C02. Prepared with OpenAI Codex."""
+"""Run paired C02 experiments (Codex-assisted)."""
 
 import argparse
 import csv
