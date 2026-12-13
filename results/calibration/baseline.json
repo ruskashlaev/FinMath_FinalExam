@@ -1,8 +1,8 @@
 {
   "steps": 1500,
-  "depth": 100000,
-  "fundamental_sensitivity": 1000.0,
-  "fundamental_sd": 0.0112,
+  "depth": 120000,
+  "fundamental_sensitivity": 3000,
+  "fundamental_sd": 0.0084,
   "noise_order_sd": 125.0,
   "event_step": 750,
   "sale_shares": 2000.0,
