@@ -1,4 +1,4 @@
-"""Run paired C02 experiments (Codex-assisted)."""
+"""Run paired C02 experiments."""
 
 import argparse
 import csv

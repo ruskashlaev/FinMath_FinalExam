@@ -1,4 +1,4 @@
-"""Run paired C03 tests and plot sensitivity (Codex-assisted)."""
+"""Run paired C03 tests and plot sensitivity."""
 
 import argparse
 from pathlib import Path

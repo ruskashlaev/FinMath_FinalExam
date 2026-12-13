@@ -1,4 +1,4 @@
-"""Simulate one path in the team's market (Codex-assisted)."""
+"""Simulate one path in the team's market."""
 
 from dataclasses import dataclass
 from math import fsum, isfinite

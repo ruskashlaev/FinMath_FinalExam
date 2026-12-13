@@ -1,4 +1,4 @@
-"""Run C01 and save results and positions (Codex-assisted)."""
+"""Run C01 and save results and positions."""
 
 import argparse
 import csv
